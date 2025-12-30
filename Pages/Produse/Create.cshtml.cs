@@ -31,7 +31,7 @@ namespace proiect_restaurant.Pages.Produse
         public Produs Produs { get; set; } = default!;
 
         // For more information, see https://aka.ms/RazorPagesCRUD.
-        public async Task<IActionResult> OnPostAsync(string[] categoriiSelectate)
+        public async Task<IActionResult> OnPostAsync(string[] selectedCategorii)
         {
             var produs = new Produs
             {
@@ -43,11 +43,11 @@ namespace proiect_restaurant.Pages.Produse
 
             _context.Produs.Add(produs);
             await _context.SaveChangesAsync();
-            if (categoriiSelectate != null)
+            if (selectedCategorii != null)
             {
                 produs.CategoriiProduse = new List<CategorieProdus>();
 
-                foreach (var categorie in categoriiSelectate)
+                foreach (var categorie in selectedCategorii)
                 {
                     produs.CategoriiProduse.Add(new CategorieProdus
                     {
