@@ -1,7 +1,12 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using proiect_restaurant.Data;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+builder.Services.AddDbContext<proiect_restaurantContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("proiect_restaurantContext") ?? throw new InvalidOperationException("Connection string 'proiect_restaurantContext' not found.")));
 
 var app = builder.Build();
 
